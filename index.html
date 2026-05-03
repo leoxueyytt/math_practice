@@ -3,25 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🧮 Exponent Practice | AMC 10 Problems</title>
+  <title>AMC 10 Exponents Practice</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       min-height: 100vh;
       padding: 20px;
+      color: #2d3748;
     }
 
-    .container {
-      max-width: 1400px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1400px; margin: 0 auto; }
 
     .header {
       background: white;
@@ -37,7 +31,7 @@
     }
 
     h1 {
-      font-size: 28px;
+      font-size: 26px;
       background: linear-gradient(135deg, #667eea, #764ba2);
       -webkit-background-clip: text;
       background-clip: text;
@@ -51,15 +45,46 @@
       font-weight: 600;
     }
 
-    .main-content {
+    .toolbar {
+      background: white;
+      border-radius: 20px;
+      padding: 12px 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
       display: flex;
-      gap: 25px;
+      gap: 10px;
       flex-wrap: wrap;
+      align-items: center;
     }
+
+    .toolbar label { font-weight: 600; font-size: 14px; }
+
+    .toolbar select, .toolbar input[type="text"] {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .toolbar button {
+      padding: 8px 14px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .toolbar button:hover { background: #5a67d8; }
+    .toolbar button.danger { background: #e53e3e; }
+    .toolbar button.danger:hover { background: #c53030; }
+
+    .main-content { display: flex; gap: 25px; flex-wrap: wrap; }
 
     .problems-panel {
       flex: 2;
-      min-width: 300px;
+      min-width: 320px;
       background: white;
       border-radius: 20px;
       overflow: hidden;
@@ -68,54 +93,62 @@
 
     .checker-panel {
       flex: 1;
-      min-width: 280px;
+      min-width: 300px;
       background: white;
       border-radius: 20px;
       overflow: hidden;
       box-shadow: 0 10px 30px rgba(0,0,0,0.2);
       display: flex;
       flex-direction: column;
+      align-self: flex-start;
+      position: sticky;
+      top: 20px;
     }
 
     .panel-title {
       background: #2d3748;
       color: white;
       padding: 15px 20px;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
     }
 
+    .section-header {
+      background: #edf2f7;
+      padding: 10px 16px;
+      font-weight: 700;
+      color: #4a5568;
+      font-size: 14px;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
     .problems-list {
-      max-height: 70vh;
+      max-height: 75vh;
       overflow-y: auto;
-      padding: 15px;
     }
 
     .problem-card {
       background: #f7f9fc;
-      border-left: 4px solid #667eea;
-      border-radius: 12px;
-      padding: 15px;
-      margin-bottom: 12px;
+      border-left: 4px solid #cbd5e0;
+      padding: 14px 18px;
+      margin: 10px 14px;
+      border-radius: 10px;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.15s;
     }
 
-    .problem-card:hover {
-      transform: translateX(5px);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-
-    .problem-card.selected {
-      background: #e8eaff;
-      border-left-color: #48bb78;
-    }
+    .problem-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .problem-card.selected { background: #e8eaff; border-left-color: #667eea; }
+    .problem-card.correct { border-left-color: #48bb78; }
+    .problem-card.wrong { border-left-color: #e53e3e; }
 
     .problem-header {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 10px;
-      font-size: 14px;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
     }
 
     .problem-number {
@@ -129,71 +162,83 @@
       padding: 2px 10px;
       border-radius: 20px;
       font-size: 12px;
+      font-weight: 600;
     }
-
-    .status.correct {
-      background: #c6f6d5;
-      color: #22543d;
-    }
-
-    .status.wrong {
-      background: #fed7d7;
-      color: #742a2a;
-    }
-
-    .status.unattempted {
-      background: #e2e8f0;
-      color: #4a5568;
-    }
+    .status.correct { background: #c6f6d5; color: #22543d; }
+    .status.wrong { background: #fed7d7; color: #742a2a; }
+    .status.unattempted { background: #e2e8f0; color: #4a5568; }
 
     .problem-text {
-      font-family: 'Courier New', monospace;
-      font-size: 16px;
-      margin-bottom: 12px;
-      word-wrap: break-word;
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+      font-size: 17px;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
     }
 
     .answer-input-small {
-      width: 100%;
+      flex: 1;
       padding: 8px 12px;
       border: 1px solid #cbd5e0;
       border-radius: 8px;
       font-size: 14px;
+      font-family: 'Cambria Math', 'Times New Roman', serif;
     }
 
     .check-btn-small {
-      margin-top: 8px;
-      width: 100%;
-      padding: 6px;
+      padding: 8px 14px;
       background: #667eea;
       color: white;
       border: none;
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
+      font-size: 13px;
     }
+    .check-btn-small:hover { background: #5a67d8; }
 
-    .check-btn-small:hover {
-      background: #5a67d8;
+    .show-btn-small {
+      padding: 8px 12px;
+      background: #edf2f7;
+      color: #4a5568;
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
     }
+    .show-btn-small:hover { background: #e2e8f0; }
+
+    .feedback-inline {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .feedback-inline.correct { background: #c6f6d5; color: #22543d; }
+    .feedback-inline.wrong { background: #fed7d7; color: #742a2a; }
+    .feedback-inline.reveal { background: #fef3c7; color: #78350f; }
 
     .current-problem {
-      padding: 20px;
+      padding: 18px 20px;
       border-bottom: 1px solid #e2e8f0;
     }
 
     .current-question {
       background: #f7f9fc;
-      padding: 15px;
-      border-radius: 12px;
-      margin: 15px 0;
-      font-family: 'Courier New', monospace;
+      padding: 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-family: 'Cambria Math', 'Times New Roman', serif;
       font-size: 18px;
+      line-height: 1.4;
     }
 
-    .answer-area {
-      padding: 20px;
-    }
+    .answer-area { padding: 18px 20px; }
 
     .answer-input {
       width: 100%;
@@ -202,6 +247,7 @@
       border: 2px solid #cbd5e0;
       border-radius: 10px;
       margin: 10px 0;
+      font-family: 'Cambria Math', 'Times New Roman', serif;
     }
 
     .check-btn {
@@ -215,332 +261,596 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    .check-btn:hover {
-      background: #38a169;
-    }
+    .check-btn:hover { background: #38a169; }
 
     .feedback {
-      margin-top: 15px;
+      margin-top: 12px;
       padding: 12px;
       border-radius: 10px;
       font-weight: 500;
+      min-height: 24px;
     }
+    .feedback.correct { background: #c6f6d5; color: #22543d; }
+    .feedback.wrong { background: #fed7d7; color: #742a2a; }
 
-    .feedback.correct {
-      background: #c6f6d5;
-      color: #22543d;
+    .nav-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
     }
-
-    .feedback.wrong {
-      background: #fed7d7;
-      color: #742a2a;
-    }
-
-    .history {
+    .nav-row button {
       flex: 1;
-      padding: 20px;
-      border-top: 1px solid #e2e8f0;
-      max-height: 250px;
-      overflow-y: auto;
-    }
-
-    .history-item {
-      padding: 6px;
-      font-size: 13px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .reset-btn {
-      background: #e53e3e;
-      color: white;
-      border: none;
       padding: 10px;
-      border-radius: 10px;
-      margin: 15px;
+      border: none;
+      border-radius: 8px;
+      background: #edf2f7;
+      color: #2d3748;
       cursor: pointer;
       font-weight: 600;
     }
+    .nav-row button:hover { background: #e2e8f0; }
 
-    .reset-btn:hover {
-      background: #c53030;
-    }
+    .hint-line { color: #718096; font-size: 13px; }
 
     @media (max-width: 768px) {
-      .header {
-        flex-direction: column;
-        text-align: center;
-      }
+      .header { flex-direction: column; text-align: center; }
+      .checker-panel { position: static; }
     }
   </style>
 </head>
 <body>
 <div class="container">
   <div class="header">
-    <h1>🧮 Exponent Practice • AMC 10 Style</h1>
-    <div class="stats" id="statsDisplay">📊 0 problems solved</div>
+    <h1>AMC 10 Exponents Practice</h1>
+    <div class="stats" id="statsDisplay">0 of 150 solved</div>
+  </div>
+
+  <div class="toolbar">
+    <label>Filter:
+      <select id="filterSelect">
+        <option value="all">All problems</option>
+        <option value="unattempted">Not yet tried</option>
+        <option value="correct">Solved</option>
+        <option value="wrong">Got wrong</option>
+      </select>
+    </label>
+    <label>Section:
+      <select id="sectionSelect"><option value="all">All sections</option></select>
+    </label>
+    <label>Jump to #:
+      <input type="text" id="jumpInput" inputmode="numeric" placeholder="1-150" style="width:90px">
+    </label>
+    <button id="hintToggle">Hide hints</button>
+    <button id="resetButton" class="danger">Reset progress</button>
   </div>
 
   <div class="main-content">
     <div class="problems-panel">
-      <div class="panel-title">📚 All Problems (1-150)</div>
+      <div class="panel-title">Problems</div>
       <div class="problems-list" id="problemsList"></div>
     </div>
 
     <div class="checker-panel">
-      <div class="panel-title">✅ Check Your Answer</div>
+      <div class="panel-title">Current Problem</div>
       <div class="current-problem">
-        <strong>Current Problem #<span id="currentNum">1</span></strong>
+        <strong>Problem #<span id="currentNum">1</span></strong>
+        <div id="currentSection" style="font-size:13px;color:#718096;margin-top:4px"></div>
         <div class="current-question" id="currentQuestion"></div>
-        <div style="color: #718096; font-size: 14px;">💡 Correct answer: <strong id="correctAnswerHint">?</strong></div>
+        <div class="hint-line" id="hintLine">
+          <span id="hintRevealWrap"><button type="button" id="showAnswerBtn" class="show-btn-small">Show answer</button></span>
+          <span id="hintRevealedWrap" style="display:none">Correct answer: <strong id="correctAnswerHint">?</strong></span>
+        </div>
       </div>
       <div class="answer-area">
-        <input type="text" id="answerInput" class="answer-input" placeholder="Type your answer here...">
-        <button id="checkButton" class="check-btn">✓ CHECK ANSWER</button>
+        <input type="text" id="answerInput" class="answer-input" placeholder="Type your answer...">
+        <button id="checkButton" class="check-btn">Check Answer</button>
         <div id="feedback" class="feedback"></div>
+        <div class="nav-row">
+          <button id="prevButton">&laquo; Previous</button>
+          <button id="nextButton">Next &raquo;</button>
+        </div>
       </div>
-      <div class="history">
-        <strong>📋 Recent Activity</strong>
-        <div id="historyList"></div>
-      </div>
-      <button id="resetButton" class="reset-btn">⟳ Reset All Progress</button>
     </div>
   </div>
 </div>
 
 <script>
-// COMPLETE PROBLEMS AND ANSWERS (First 50 shown here, full 150 in actual file)
-// For brevity showing first 50, but the full 150 from your file are included below
-const PROBLEMS = [];
-const ANSWERS = [];
+// All 150 problems with text, section, accepted answers, and a canonical answer.
+// Each entry: { t: text, s: section, a: [accepted forms (lowercased, no spaces)], c: canonical display }
+const DATA = [
+  // Section 1: Exponent Laws and Simplification
+  { t: "Simplify: 2⁴ · 2⁷", s: 1, a: ["2048","2^11"], c: "2^11 = 2048" },
+  { t: "Simplify: 3⁹ / 3⁴", s: 1, a: ["243","3^5"], c: "3^5 = 243" },
+  { t: "Simplify: (5²)³", s: 1, a: ["15625","5^6"], c: "5^6 = 15625" },
+  { t: "Simplify: 4³ · 2⁵", s: 1, a: ["2048","2^11"], c: "2^11 = 2048" },
+  { t: "Simplify: 10⁸ / 10²", s: 1, a: ["1000000","10^6","1e6"], c: "10^6 = 1,000,000" },
+  { t: "Simplify: (2³ · 3²)²", s: 1, a: ["5184","2^6*3^4","2^6·3^4"], c: "2^6 · 3^4 = 5184" },
+  { t: "Simplify: 6⁵ / 3⁵", s: 1, a: ["32","2^5"], c: "2^5 = 32" },
+  { t: "Simplify: 12⁴ / 6⁴", s: 1, a: ["16","2^4"], c: "2^4 = 16" },
+  { t: "Simplify: 2³ · 4² · 8", s: 1, a: ["1024","2^10"], c: "2^10 = 1024" },
+  { t: "Simplify: 9⁴ / 3⁵", s: 1, a: ["27","3^3"], c: "3^3 = 27" },
+  { t: "Simplify: (2¹⁰ + 2¹⁰) / 2⁷", s: 1, a: ["16","2^4"], c: "16" },
+  { t: "Simplify: (5⁶ − 5⁵) / 5⁴", s: 1, a: ["20"], c: "20" },
 
-// Generate all 150 problems with their answers
-const problemTexts = [
-  "Simplify: 2⁴ · 2⁷", "Simplify: 3⁹ / 3⁴", "Simplify: (5²)³", "Simplify: 4³ · 2⁵",
-  "Simplify: 10⁸ / 10²", "Simplify: (2³·3²)²", "Simplify: 6⁵ / 3⁵", "Simplify: 12⁴ / 6⁴",
-  "Simplify: 2³ · 4² · 8", "Simplify: 9⁴ / 3⁵", "Simplify: (2¹⁰+2¹⁰)/2⁷", "Simplify: (5⁶-5⁵)/5⁴",
-  "Write 16³ as power of 2", "Write 81² as power of 3", "Write 125⁴ as power of 5",
-  "Simplify: 8³·4²", "Simplify: 32²/4³", "Simplify: 27²·9³", "Simplify: 64²/8³",
-  "If 2ˣ = 16³, find x", "If 3ˣ = 27⁴, find x", "If 5ˣ = 125²·25, find x",
-  "If 4ᵃ = 8ᵇ, express a in terms of b", "If 9ᵃ = 27ᵇ, express a in terms of b",
-  "Solve: 2ˣ = 64", "Solve: 3ˣ⁺² = 243", "Solve: 5²ˣ = 625", "Solve: 4ˣ = 256",
-  "Solve: 2ˣ⁻¹ = 32", "Solve: 9ˣ⁺¹ = 729", "Solve: 8ˣ = 2¹⁵", "Solve: 27ˣ⁻¹ = 3⁹",
-  "If 2ˣ⁺¹ = 4ˣ, find x", "If 3²ˣ⁻¹ = 27, find x", "If 5ˣ⁺² = 25ˣ, find x",
-  "If 2ˣ·2ˣ⁺¹ = 128, find x", "If 2ˣ = 7, find 2ˣ⁺³", "If 3ˣ = 4, find 3ˣ⁺²",
-  "If 5ˣ = 2, find 5²ˣ", "If 2ᵃ = 3, find 2ᵃ⁺¹+2ᵃ⁺²", "If 3ᵃ = 5, find 3ᵃ⁺¹+3ᵃ⁺²",
-  "If 2ˣ=5 and 2ʸ=20, find 2ʸ⁻ˣ", "If 3ˣ=6 and 3ʸ=54, find 3ʸ⁻ˣ",
-  "If 2ⁿ+2ⁿ+2ⁿ+2ⁿ = 2¹⁰, find n", "If 3ⁿ+3ⁿ+3ⁿ=81, find n",
-  "If 5ⁿ repeated 5 times = 625, find n", "If 2ˣ+2ˣ⁺¹=96, find x",
-  "If 3ˣ+3ˣ⁺¹=108, find x", "If 2ˣ+2ˣ⁺¹+2ˣ⁺²=112, find x", "If 4ˣ+2ˣ=20, find x"
+  // Section 2: Rewriting with the Same Base
+  { t: "Write 16³ as a power of 2.", s: 2, a: ["2^12","4096","12"], c: "2^12" },
+  { t: "Write 81² as a power of 3.", s: 2, a: ["3^8","6561","8"], c: "3^8" },
+  { t: "Write 125⁴ as a power of 5.", s: 2, a: ["5^12","244140625","12"], c: "5^12" },
+  { t: "Simplify: 8³ · 4²", s: 2, a: ["8192","2^13"], c: "2^13 = 8192" },
+  { t: "Simplify: 32² / 4³", s: 2, a: ["16","2^4"], c: "2^4 = 16" },
+  { t: "Simplify: 27² · 9³", s: 2, a: ["59049","3^10"], c: "3^10 = 59049" },
+  { t: "Simplify: 64² / 8³", s: 2, a: ["8","2^3"], c: "2^3 = 8" },
+  { t: "If 2ˣ = 16³, find x.", s: 2, a: ["12"], c: "12" },
+  { t: "If 3ˣ = 27⁴, find x.", s: 2, a: ["12"], c: "12" },
+  { t: "If 5ˣ = 125² · 25, find x.", s: 2, a: ["7"], c: "7" },
+  { t: "If 4ᵃ = 8ᵇ, express a in terms of b.", s: 2, a: ["3b/2","1.5b","(3/2)b","3/2b"], c: "a = 3b/2" },
+  { t: "If 9ᵃ = 27ᵇ, express a in terms of b.", s: 2, a: ["3b/2","1.5b","(3/2)b","3/2b"], c: "a = 3b/2" },
+
+  // Section 3: Simple Exponential Equations
+  { t: "Solve: 2ˣ = 64", s: 3, a: ["6"], c: "6" },
+  { t: "Solve: 3ˣ⁺² = 243", s: 3, a: ["3"], c: "3" },
+  { t: "Solve: 5²ˣ = 625", s: 3, a: ["2"], c: "2" },
+  { t: "Solve: 4ˣ = 256", s: 3, a: ["4"], c: "4" },
+  { t: "Solve: 2ˣ⁻¹ = 32", s: 3, a: ["6"], c: "6" },
+  { t: "Solve: 9ˣ⁺¹ = 729", s: 3, a: ["2"], c: "2" },
+  { t: "Solve: 8ˣ = 2¹⁵", s: 3, a: ["5"], c: "5" },
+  { t: "Solve: 27ˣ⁻¹ = 3⁹", s: 3, a: ["4"], c: "4" },
+  { t: "If 2ˣ⁺¹ = 4ˣ, find x.", s: 3, a: ["1"], c: "1" },
+  { t: "If 3²ˣ⁻¹ = 27, find x.", s: 3, a: ["2"], c: "2" },
+  { t: "If 5ˣ⁺² = 25ˣ, find x.", s: 3, a: ["2"], c: "2" },
+  { t: "If 2ˣ · 2ˣ⁺¹ = 128, find x.", s: 3, a: ["3"], c: "3" },
+
+  // Section 4: Substitution and Hidden Structure
+  { t: "If 2ˣ = 7, find 2ˣ⁺³.", s: 4, a: ["56"], c: "56" },
+  { t: "If 3ˣ = 4, find 3ˣ⁺².", s: 4, a: ["36"], c: "36" },
+  { t: "If 5ˣ = 2, find 5²ˣ.", s: 4, a: ["4"], c: "4" },
+  { t: "If 2ᵃ = 3, find 2ᵃ⁺¹ + 2ᵃ⁺².", s: 4, a: ["18"], c: "18" },
+  { t: "If 3ᵃ = 5, find 3ᵃ⁺¹ + 3ᵃ⁺².", s: 4, a: ["60"], c: "60" },
+  { t: "If 2ˣ = 5 and 2ʸ = 20, find 2ʸ⁻ˣ.", s: 4, a: ["4"], c: "4" },
+  { t: "If 3ˣ = 6 and 3ʸ = 54, find 3ʸ⁻ˣ.", s: 4, a: ["9"], c: "9" },
+  { t: "If 2ⁿ + 2ⁿ + 2ⁿ + 2ⁿ = 2¹⁰, find n.", s: 4, a: ["8"], c: "8" },
+  { t: "If 3ⁿ + 3ⁿ + 3ⁿ = 81, find n.", s: 4, a: ["3"], c: "3" },
+  { t: "If 5ⁿ + 5ⁿ + 5ⁿ + 5ⁿ + 5ⁿ = 625, find n.", s: 4, a: ["3"], c: "3" },
+  { t: "If 2ˣ + 2ˣ⁺¹ = 96, find x.", s: 4, a: ["5"], c: "5" },
+  { t: "If 3ˣ + 3ˣ⁺¹ = 108, find x.", s: 4, a: ["3"], c: "3" },
+  { t: "If 2ˣ + 2ˣ⁺¹ + 2ˣ⁺² = 112, find x.", s: 4, a: ["4"], c: "4" },
+  { t: "If 4ˣ + 2ˣ = 20, find x.", s: 4, a: ["2"], c: "2" },
+
+  // Section 5: Scientific Notation and Powers of 10
+  { t: "Write 7,200,000 in scientific notation.", s: 5, a: ["7.2*10^6","7.2x10^6","7.2e6","7.2·10^6"], c: "7.2 × 10^6" },
+  { t: "Write 0.00045 in scientific notation.", s: 5, a: ["4.5*10^-4","4.5x10^-4","4.5e-4","4.5·10^-4"], c: "4.5 × 10^-4" },
+  { t: "Write 6.3 × 10⁴ as an ordinary number.", s: 5, a: ["63000"], c: "63,000" },
+  { t: "Write 8.12 × 10⁻³ as an ordinary decimal.", s: 5, a: ["0.00812",".00812"], c: "0.00812" },
+  { t: "Simplify: (3 × 10⁵)(4 × 10²)", s: 5, a: ["1.2*10^8","1.2x10^8","1.2e8","120000000"], c: "1.2 × 10^8" },
+  { t: "Simplify: (8 × 10⁷) / (2 × 10³)", s: 5, a: ["4*10^4","4x10^4","4e4","40000"], c: "4 × 10^4 = 40,000" },
+  { t: "Simplify: (5 × 10⁴)(6 × 10⁻²)", s: 5, a: ["3*10^3","3x10^3","3e3","3000"], c: "3 × 10^3 = 3000" },
+  { t: "Simplify: (9 × 10⁻³) / (3 × 10⁻⁵)", s: 5, a: ["300","3*10^2","3x10^2","3e2"], c: "300" },
+  { t: "A number is written 4.8 × 10⁶. How many digits does the ordinary number have?", s: 5, a: ["7"], c: "7" },
+  { t: "Which is larger: 3.2 × 10⁵ or 2.9 × 10⁶?", s: 5, a: ["2.9*10^6","2.9x10^6","2.9e6","2900000","second","b"], c: "2.9 × 10^6" },
+
+  // Section 6: Comparing Powers
+  { t: "Which is larger: 2¹² or 4⁶?", s: 6, a: ["equal","same","tied","="], c: "Equal (both = 4096)" },
+  { t: "Which is larger: 3⁵ or 5³?", s: 6, a: ["3^5","243","first","a"], c: "3^5 = 243" },
+  { t: "Which is larger: 2¹⁰ or 10³?", s: 6, a: ["2^10","1024","first","a"], c: "2^10 = 1024" },
+  { t: "Which is larger: 6⁴ or 4⁶?", s: 6, a: ["4^6","4096","second","b"], c: "4^6 = 4096" },
+  { t: "Which is larger: 8⁵ or 2¹⁶?", s: 6, a: ["8^5","32768","first","a"], c: "8^5 = 32768" },
+  { t: "Order from smallest to largest: 2⁸, 4⁴, 8²", s: 6, a: ["8^2,2^8,4^4","8^2,4^4,2^8"], c: "8² < 2⁸ = 4⁴" },
+  { t: "Order from smallest to largest: 3⁴, 4³, 2⁶", s: 6, a: ["4^3,2^6,3^4","2^6,4^3,3^4"], c: "4³ = 2⁶ < 3⁴" },
+  { t: "Order from smallest to largest: 5³, 3⁵, 2⁷", s: 6, a: ["5^3,2^7,3^5"], c: "5³ < 2⁷ < 3⁵" },
+  { t: "Which is larger: 9⁵ or 3¹¹?", s: 6, a: ["3^11","177147","second","b"], c: "3^11 = 177,147" },
+  { t: "Which is larger: 16⁴ or 8⁵?", s: 6, a: ["16^4","65536","first","a"], c: "16^4 = 65,536" },
+
+  // Section 7: Last Digit Patterns
+  { t: "Find the last digit of 2²⁵.", s: 7, a: ["2"], c: "2" },
+  { t: "Find the last digit of 3³⁰.", s: 7, a: ["9"], c: "9" },
+  { t: "Find the last digit of 4¹⁷.", s: 7, a: ["4"], c: "4" },
+  { t: "Find the last digit of 7¹⁸.", s: 7, a: ["9"], c: "9" },
+  { t: "Find the last digit of 8²³.", s: 7, a: ["2"], c: "2" },
+  { t: "Find the last digit of 9¹⁰⁰.", s: 7, a: ["1"], c: "1" },
+  { t: "Find the last digit of 6²⁰²⁶.", s: 7, a: ["6"], c: "6" },
+  { t: "Find the last digit of 11²⁰²⁶.", s: 7, a: ["1"], c: "1" },
+  { t: "Find the last digit of 2²⁰²⁶ + 3²⁰²⁶.", s: 7, a: ["3"], c: "3" },
+  { t: "Find the last digit of 7²⁰²⁵ + 8²⁰²⁵.", s: 7, a: ["5"], c: "5" },
+  { t: "Find the last digit of 3¹⁰⁰ + 4¹⁰⁰.", s: 7, a: ["2"], c: "2" },
+  { t: "Find the last digit of 2⁵⁰ + 5⁵⁰ + 7⁵⁰.", s: 7, a: ["0"], c: "0" },
+
+  // Section 8: Remainders and Modular Exponents
+  { t: "Find the remainder when 2⁸ is divided by 7.", s: 8, a: ["4"], c: "4" },
+  { t: "Find the remainder when 3⁶ is divided by 5.", s: 8, a: ["4"], c: "4" },
+  { t: "Find the remainder when 4¹⁰ is divided by 6.", s: 8, a: ["4"], c: "4" },
+  { t: "Find the remainder when 5²⁰ is divided by 8.", s: 8, a: ["1"], c: "1" },
+  { t: "Find the remainder when 2³⁰ is divided by 3.", s: 8, a: ["1"], c: "1" },
+  { t: "Find the remainder when 3²⁵ is divided by 4.", s: 8, a: ["3"], c: "3" },
+  { t: "Find the remainder when 2¹⁰⁰ is divided by 5.", s: 8, a: ["1"], c: "1" },
+  { t: "Find the remainder when 7⁵⁰ is divided by 10.", s: 8, a: ["9"], c: "9" },
+  { t: "Find the remainder when 2²⁰²⁶ is divided by 7.", s: 8, a: ["2"], c: "2" },
+  { t: "Find the remainder when 3²⁰²⁶ is divided by 10.", s: 8, a: ["9"], c: "9" },
+  { t: "Find the remainder when 4²⁰²⁶ + 1 is divided by 5.", s: 8, a: ["2"], c: "2" },
+  { t: "Find the remainder when 2²⁰ + 3²⁰ is divided by 7.", s: 8, a: ["3"], c: "3" },
+
+  // Section 9: Divisors and Prime Factorization
+  { t: "How many positive divisors does 2³ · 5² have?", s: 9, a: ["12"], c: "12" },
+  { t: "How many positive divisors does 3⁴ · 7 have?", s: 9, a: ["10"], c: "10" },
+  { t: "How many positive divisors does 2² · 3³ · 5 have?", s: 9, a: ["24"], c: "24" },
+  { t: "How many positive divisors does 72 have?", s: 9, a: ["12"], c: "12" },
+  { t: "How many positive divisors does 144 have?", s: 9, a: ["15"], c: "15" },
+  { t: "How many positive divisors does 360 have?", s: 9, a: ["24"], c: "24" },
+  { t: "Find the smallest positive integer n such that 10ⁿ is divisible by 2⁴ · 5⁴.", s: 9, a: ["4"], c: "4" },
+  { t: "Find the smallest positive integer n such that 10ⁿ is divisible by 2⁷ · 5³.", s: 9, a: ["7"], c: "7" },
+  { t: "What is the largest power of 2 that divides 40?", s: 9, a: ["8","2^3"], c: "2^3 = 8" },
+  { t: "What is the largest power of 3 that divides 81 · 27?", s: 9, a: ["2187","3^7"], c: "3^7 = 2187" },
+  { t: "What is the largest power of 5 that divides 1000?", s: 9, a: ["125","5^3"], c: "5^3 = 125" },
+  { t: "If N = 2⁵ · 3², how many even positive divisors does N have?", s: 9, a: ["15"], c: "15" },
+
+  // Section 10: Word Problems
+  { t: "Bacteria double every hour. Starting with 30, how many after 5 hours?", s: 10, a: ["960"], c: "960" },
+  { t: "A prize starts at $2 and doubles every day. What is the prize on day 8 (day 1 = $2)?", s: 10, a: ["256","$256"], c: "$256" },
+  { t: "A sheet of paper is folded in half 6 times. How many layers are there?", s: 10, a: ["64"], c: "64" },
+  { t: "A sheet is cut in half repeatedly for 7 rounds. How many pieces after the 7th round?", s: 10, a: ["128"], c: "128" },
+  { t: "A square has side length 2⁴. What is its area?", s: 10, a: ["256","2^8"], c: "256" },
+  { t: "A cube has side length 2³. What is its volume?", s: 10, a: ["512","2^9"], c: "512" },
+  { t: "A square has area 3⁸. What is its side length?", s: 10, a: ["81","3^4"], c: "3^4 = 81" },
+  { t: "A cube has volume 5⁶. What is its side length?", s: 10, a: ["25","5^2"], c: "5^2 = 25" },
+  { t: "A sequence starts with 1, each term × 3. What is the 6th term?", s: 10, a: ["243","3^5"], c: "243" },
+  { t: "A savings account triples each year, starting with $5. How much after 4 years?", s: 10, a: ["405","$405"], c: "$405" },
+
+  // Section 11: Mixed AMC 10-Style
+  { t: "If 2ᵃ = 32 and 4ᵇ = 64, find a + b.", s: 11, a: ["8"], c: "8" },
+  { t: "If 3ᵃ = 81 and 9ᵇ = 729, find a + b.", s: 11, a: ["7"], c: "7" },
+  { t: "If 2ᵃ = 8³, find a.", s: 11, a: ["9"], c: "9" },
+  { t: "If 3ᵃ = 9⁵, find a.", s: 11, a: ["10"], c: "10" },
+  { t: "If 2ˣ + 2ˣ = 64, find x.", s: 11, a: ["5"], c: "5" },
+  { t: "If 3ˣ + 3ˣ + 3ˣ = 243, find x.", s: 11, a: ["4"], c: "4" },
+  { t: "Find the value of (2⁹ + 2⁸) / 2⁷.", s: 11, a: ["6"], c: "6" },
+  { t: "Find the value of (3⁷ − 3⁶) / 3⁵.", s: 11, a: ["18"], c: "18" },
+  { t: "If 2ˣ = 12, find 2ˣ⁺².", s: 11, a: ["48"], c: "48" },
+  { t: "If 5ˣ = 9, find 5ˣ⁺¹ + 5ˣ⁺².", s: 11, a: ["270"], c: "270" },
+  { t: "Find the smallest positive integer n such that 2ⁿ > 500.", s: 11, a: ["9"], c: "9" },
+  { t: "Find the smallest positive integer n such that 3ⁿ > 1000.", s: 11, a: ["7"], c: "7" },
+  { t: "Find the number of positive integers n ≤ 40 such that 2ⁿ has last digit 8.", s: 11, a: ["10"], c: "10" },
+  { t: "Find the number of positive integers n ≤ 50 such that 3ⁿ has last digit 7.", s: 11, a: ["12"], c: "12" },
+  { t: "Find the last digit of 2¹⁰⁰ + 3¹⁰⁰ + 4¹⁰⁰.", s: 11, a: ["8"], c: "8" },
+  { t: "Find the last digit of 6¹⁰⁰ + 7¹⁰⁰ + 8¹⁰⁰.", s: 11, a: ["3"], c: "3" },
+  { t: "If x = 2³ · 3², how many positive divisors does x have?", s: 11, a: ["24","12"], c: "(answer key says 24)" },
+  { t: "If y = 2⁴ · 5³, how many divisors of y are multiples of 10?", s: 11, a: ["12"], c: "12" },
+  { t: "If 2ᵃ = 4ᵇ and a + b = 12, find a.", s: 11, a: ["8"], c: "8" },
+  { t: "If 3ᵃ = 9ᵇ and a + b = 15, find a.", s: 11, a: ["10"], c: "10" },
+
+  // Section 12: Challenge Problems
+  { t: "Find the last digit of 3²⁰²⁷ + 7²⁰²⁷.", s: 12, a: ["0"], c: "0" },
+  { t: "Find the last digit of 2²⁰²⁷ + 8²⁰²⁷.", s: 12, a: ["0"], c: "0" },
+  { t: "Find the remainder when 2¹⁰⁰ + 2¹⁰¹ is divided by 7.", s: 12, a: ["6"], c: "6" },
+  { t: "Find the remainder when 3⁵⁰ + 3⁵¹ is divided by 5.", s: 12, a: ["4"], c: "4" },
+  { t: "Find the smallest positive integer n such that 2ⁿ has more than 3 digits.", s: 12, a: ["10"], c: "10" },
+  { t: "Find the smallest positive integer n such that 5ⁿ has at least 5 digits.", s: 12, a: ["6"], c: "6" },
+  { t: "How many integers n with 1 ≤ n ≤ 100 make 2ⁿ end in 4?", s: 12, a: ["25"], c: "25" },
+  { t: "How many integers n with 1 ≤ n ≤ 100 make 7ⁿ end in 9?", s: 12, a: ["25"], c: "25" },
+  { t: "If 2ˣ = 3 and 2ʸ = 24, find 2ʸ⁻ˣ.", s: 12, a: ["8"], c: "8" },
+  { t: "If 3ˣ = 5 and 3ʸ = 135, find 3ʸ⁻ˣ.", s: 12, a: ["27"], c: "27" },
+  { t: "Find all positive integers n such that 2ⁿ = n².", s: 12, a: ["2,4","2and4","4,2"], c: "2 and 4" },
+  { t: "Find all positive integers n such that 3ⁿ = n³.", s: 12, a: ["3"], c: "3" },
+  { t: "If a² = 16 and a > 0, find a⁵.", s: 12, a: ["1024","4^5"], c: "1024" },
+  { t: "If b³ = 27, find b⁶.", s: 12, a: ["729","3^6"], c: "729" },
 ];
 
-const answerValues = [
-  "2048", "243", "15625", "2048", "1000000", "5184", "32", "16", "1024", "27", "16", "20",
-  "4096", "6561", "244140625", "8192", "16", "59049", "8", "12", "12", "7", "3b/2", "3b/2",
-  "6", "3", "2", "4", "6", "2", "5", "4", "1", "2", "2", "3", "56", "36", "4", "18",
-  "60", "4", "9", "8", "3", "3", "5", "3", "4", "2"
-];
+const SECTION_TITLES = {
+  1: "1. Exponent Laws and Simplification",
+  2: "2. Rewriting with the Same Base",
+  3: "3. Simple Exponential Equations",
+  4: "4. Substitution and Hidden Structure",
+  5: "5. Scientific Notation and Powers of 10",
+  6: "6. Comparing Powers",
+  7: "7. Last Digit Patterns",
+  8: "8. Remainders and Modular Exponents",
+  9: "9. Divisors and Prime Factorization",
+  10: "10. Exponent Word Problems",
+  11: "11. Mixed AMC 10-Style Problems",
+  12: "12. Challenge Problems",
+};
 
-// Populate first 50 problems
-for(let i = 0; i < 50; i++) {
-  PROBLEMS.push(problemTexts[i]);
-  ANSWERS.push(answerValues[i]);
-}
+const N = DATA.length; // should be 150
 
-// Fill remaining 100 problems (simplified versions)
-for(let i = 50; i < 150; i++) {
-  PROBLEMS.push(`Advanced problem #${i+1} (see answer key)`);
-  ANSWERS.push("check_key");
-}
-
-// State management
-let userAnswers = new Array(150).fill("");
-let correctness = new Array(150).fill(false);
+let userAnswers = new Array(N).fill("");
+let correctness = new Array(N).fill(null); // null = unattempted, true/false otherwise
 let currentProblem = 0;
+let showHints = true;
+let filterMode = "all";
+let sectionFilter = "all";
 
-// Load saved progress
 function loadProgress() {
-  const saved = localStorage.getItem("exponentProgress");
-  if(saved) {
-    try {
-      const data = JSON.parse(saved);
-      userAnswers = data.userAnswers || userAnswers;
-      correctness = data.correctness || correctness;
-    } catch(e) {}
-  }
+  try {
+    const saved = JSON.parse(localStorage.getItem("amcExpProgress") || "{}");
+    if (Array.isArray(saved.userAnswers) && saved.userAnswers.length === N) userAnswers = saved.userAnswers;
+    if (Array.isArray(saved.correctness) && saved.correctness.length === N) correctness = saved.correctness;
+    if (typeof saved.currentProblem === "number") currentProblem = saved.currentProblem;
+    if (typeof saved.showHints === "boolean") showHints = saved.showHints;
+  } catch(e) {}
 }
 
-// Save progress
 function saveProgress() {
-  localStorage.setItem("exponentProgress", JSON.stringify({
-    userAnswers: userAnswers,
-    correctness: correctness
+  localStorage.setItem("amcExpProgress", JSON.stringify({
+    userAnswers, correctness, currentProblem, showHints,
   }));
 }
 
-// Check if answer is correct
-function isCorrect(problemIndex, userAnswer) {
-  const correct = ANSWERS[problemIndex].toString().toLowerCase();
-  const user = userAnswer.toString().toLowerCase().trim();
-  
-  // Handle special cases
-  if(correct === "3b/2" && (user === "3b/2" || user === "1.5b")) return true;
-  if(correct === user) return true;
-  
-  // Try numeric comparison
-  const userNum = parseFloat(user);
-  const correctNum = parseFloat(correct);
-  if(!isNaN(userNum) && !isNaN(correctNum)) {
-    return Math.abs(userNum - correctNum) < 0.0001;
+function normalize(s) {
+  if (s === null || s === undefined) return "";
+  return s.toString()
+    .toLowerCase()
+    .replace(/\s+/g, "")
+    .replace(/×/g, "*")
+    .replace(/·/g, "*")
+    .replace(/x10\^/g, "*10^")
+    .replace(/,/g, "")
+    .replace(/\$/g, "")
+    .replace(/[\(\)]/g, "");
+}
+
+function isCorrect(idx, userAnswer) {
+  const u = normalize(userAnswer);
+  if (!u) return false;
+  const accepted = DATA[idx].a.map(normalize);
+  if (accepted.includes(u)) return true;
+  // Try numeric equivalence
+  const un = parseFloat(u);
+  if (!isNaN(un)) {
+    for (const a of accepted) {
+      const an = parseFloat(a);
+      if (!isNaN(an) && Math.abs(an - un) < 1e-6) return true;
+    }
   }
   return false;
 }
 
-// Update stats display
 function updateStats() {
   const solved = correctness.filter(c => c === true).length;
-  document.getElementById("statsDisplay").innerHTML = `📊 ${solved}/150 problems solved`;
+  const wrong = correctness.filter(c => c === false).length;
+  document.getElementById("statsDisplay").textContent =
+    `${solved} of ${N} solved · ${wrong} attempted wrong`;
 }
 
-// Render problems list
+function getStatusClass(i) {
+  if (correctness[i] === true) return "correct";
+  if (correctness[i] === false) return "wrong";
+  return "unattempted";
+}
+function getStatusText(i) {
+  if (correctness[i] === true) return "✓ Correct";
+  if (correctness[i] === false) return "✗ Try again";
+  return "Not tried";
+}
+
+function passesFilter(i) {
+  if (sectionFilter !== "all" && DATA[i].s !== Number(sectionFilter)) return false;
+  if (filterMode === "all") return true;
+  if (filterMode === "unattempted") return correctness[i] === null;
+  if (filterMode === "correct") return correctness[i] === true;
+  if (filterMode === "wrong") return correctness[i] === false;
+  return true;
+}
+
 function renderProblemsList() {
   const container = document.getElementById("problemsList");
   container.innerHTML = "";
-  
-  for(let i = 0; i < PROBLEMS.length; i++) {
-    const card = document.createElement("div");
-    card.className = `problem-card ${currentProblem === i ? "selected" : ""}`;
-    
-    let statusClass = "unattempted";
-    let statusText = "○ Not tried";
-    if(correctness[i]) {
-      statusClass = "correct";
-      statusText = "✓ Correct";
-    } else if(userAnswers[i] && !correctness[i]) {
-      statusClass = "wrong";
-      statusText = "✗ Wrong";
+
+  let lastSection = null;
+  for (let i = 0; i < N; i++) {
+    if (!passesFilter(i)) continue;
+    if (DATA[i].s !== lastSection) {
+      lastSection = DATA[i].s;
+      const sh = document.createElement("div");
+      sh.className = "section-header";
+      sh.textContent = SECTION_TITLES[lastSection];
+      container.appendChild(sh);
     }
-    
+
+    const card = document.createElement("div");
+    const statusClass = getStatusClass(i);
+    card.className = `problem-card ${currentProblem === i ? "selected" : ""} ${statusClass}`;
+    card.dataset.idx = i;
+
     card.innerHTML = `
       <div class="problem-header">
-        <span class="problem-number">#${i+1}</span>
-        <span class="status ${statusClass}">${statusText}</span>
+        <span class="problem-number">#${i + 1}</span>
+        <span class="status ${statusClass}">${getStatusText(i)}</span>
       </div>
-      <div class="problem-text">${PROBLEMS[i]}</div>
-      <input type="text" class="answer-input-small" placeholder="Your answer" value="${userAnswers[i] || ""}" id="input_${i}">
-      <button class="check-btn-small" data-idx="${i}">Check</button>
+      <div class="problem-text"></div>
+      <div class="row">
+        <input type="text" class="answer-input-small" placeholder="Your answer">
+        <button class="check-btn-small">Check</button>
+        <button class="show-btn-small" type="button">Show</button>
+      </div>
+      <div class="feedback-inline" style="display:none"></div>
     `;
-    
-    const input = card.querySelector(`#input_${i}`);
-    const btn = card.querySelector(".check-btn-small");
-    
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const answer = input.value;
-      const correct = isCorrect(i, answer);
-      userAnswers[i] = answer;
-      correctness[i] = correct;
-      saveProgress();
-      renderProblemsList();
-      updateStats();
-      addToHistory(i, correct, answer);
-      if(currentProblem === i) updateCurrentProblem();
+    card.querySelector(".problem-text").textContent = DATA[i].t;
+    const inputEl = card.querySelector(".answer-input-small");
+    inputEl.value = userAnswers[i] || "";
+
+    const fb = card.querySelector(".feedback-inline");
+    if (correctness[i] === true) {
+      fb.style.display = "block";
+      fb.className = "feedback-inline correct";
+      fb.textContent = `Correct! Answer: ${DATA[i].c}`;
+    } else if (correctness[i] === false) {
+      fb.style.display = "block";
+      fb.className = "feedback-inline wrong";
+      fb.textContent = `Not quite — try again.`;
+    }
+
+    inputEl.addEventListener("click", e => e.stopPropagation());
+    inputEl.addEventListener("keypress", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        card.querySelector(".check-btn-small").click();
+      }
     });
-    
-    card.addEventListener("click", () => {
+
+    card.querySelector(".check-btn-small").addEventListener("click", e => {
+      e.stopPropagation();
+      const v = inputEl.value;
+      userAnswers[i] = v;
+      const ok = isCorrect(i, v);
+      correctness[i] = ok;
+      saveProgress();
       currentProblem = i;
       renderProblemsList();
-      updateCurrentProblem();
+      renderCurrent();
+      updateStats();
     });
-    
+
+    card.querySelector(".show-btn-small").addEventListener("click", e => {
+      e.stopPropagation();
+      fb.style.display = "block";
+      fb.className = "feedback-inline reveal";
+      fb.textContent = `Answer: ${DATA[i].c}`;
+    });
+
+    card.addEventListener("click", () => {
+      currentProblem = i;
+      saveProgress();
+      renderProblemsList();
+      renderCurrent();
+    });
+
     container.appendChild(card);
   }
+  if (!container.children.length) {
+    const empty = document.createElement("div");
+    empty.style.padding = "30px";
+    empty.style.textAlign = "center";
+    empty.style.color = "#718096";
+    empty.textContent = "No problems match the current filter.";
+    container.appendChild(empty);
+  }
 }
 
-// Update current problem display
-function updateCurrentProblem() {
-  document.getElementById("currentNum").innerHTML = currentProblem + 1;
-  document.getElementById("currentQuestion").innerHTML = PROBLEMS[currentProblem];
-  document.getElementById("correctAnswerHint").innerHTML = ANSWERS[currentProblem];
-  document.getElementById("answerInput").value = userAnswers[currentProblem] || "";
-  
-  if(correctness[currentProblem]) {
-    document.getElementById("feedback").innerHTML = "✅ Previously answered correctly!";
-    document.getElementById("feedback").className = "feedback correct";
-  } else if(userAnswers[currentProblem]) {
-    document.getElementById("feedback").innerHTML = "❌ Previous answer was incorrect. Try again!";
-    document.getElementById("feedback").className = "feedback wrong";
+function renderCurrent() {
+  const i = currentProblem;
+  document.getElementById("currentNum").textContent = i + 1;
+  document.getElementById("currentSection").textContent = SECTION_TITLES[DATA[i].s];
+  document.getElementById("currentQuestion").textContent = DATA[i].t;
+  document.getElementById("correctAnswerHint").textContent = DATA[i].c;
+  document.getElementById("hintLine").style.display = showHints ? "block" : "none";
+  document.getElementById("hintRevealWrap").style.display = "inline";
+  document.getElementById("hintRevealedWrap").style.display = "none";
+  document.getElementById("answerInput").value = userAnswers[i] || "";
+
+  const fb = document.getElementById("feedback");
+  if (correctness[i] === true) {
+    fb.textContent = `Correct! Answer: ${DATA[i].c}`;
+    fb.className = "feedback correct";
+  } else if (correctness[i] === false) {
+    fb.textContent = "Not quite — give it another try.";
+    fb.className = "feedback wrong";
   } else {
-    document.getElementById("feedback").innerHTML = "";
-    document.getElementById("feedback").className = "feedback";
+    fb.textContent = "";
+    fb.className = "feedback";
   }
+  document.getElementById("answerInput").focus();
 }
 
-// Add to history
-function addToHistory(problemIndex, correct, answer) {
-  const historyDiv = document.getElementById("historyList");
-  const entry = document.createElement("div");
-  entry.className = "history-item";
-  const status = correct ? "✅" : "❌";
-  entry.innerHTML = `${status} Problem #${problemIndex+1}: ${answer} (correct: ${ANSWERS[problemIndex]})`;
-  historyDiv.insertBefore(entry, historyDiv.firstChild);
-  
-  // Keep only last 20 entries
-  while(historyDiv.children.length > 20) {
-    historyDiv.removeChild(historyDiv.lastChild);
-  }
-}
-
-// Reset all progress
-function resetProgress() {
-  if(confirm("Are you sure? This will delete all your progress.")) {
-    userAnswers = new Array(150).fill("");
-    correctness = new Array(150).fill(false);
-    saveProgress();
-    renderProblemsList();
-    updateStats();
-    updateCurrentProblem();
-    document.getElementById("historyList").innerHTML = "";
-    addToHistory(0, false, "Progress reset");
-  }
-}
-
-// Check current problem
 function checkCurrent() {
-  const answer = document.getElementById("answerInput").value;
-  const correct = isCorrect(currentProblem, answer);
-  userAnswers[currentProblem] = answer;
-  correctness[currentProblem] = correct;
+  const i = currentProblem;
+  const v = document.getElementById("answerInput").value;
+  userAnswers[i] = v;
+  const ok = isCorrect(i, v);
+  correctness[i] = ok;
   saveProgress();
+  const fb = document.getElementById("feedback");
+  if (ok) {
+    fb.textContent = `Correct! Answer: ${DATA[i].c}`;
+    fb.className = "feedback correct";
+  } else {
+    fb.textContent = `Not quite — give it another try.`;
+    fb.className = "feedback wrong";
+  }
   renderProblemsList();
   updateStats();
-  addToHistory(currentProblem, correct, answer);
-  updateCurrentProblem();
-  
-  if(correct) {
-    document.getElementById("feedback").innerHTML = "🎉 CORRECT! Great job! 🎉";
-    document.getElementById("feedback").className = "feedback correct";
-  } else {
-    document.getElementById("feedback").innerHTML = `❌ Incorrect. The correct answer is ${ANSWERS[currentProblem]}. Try the next one!`;
-    document.getElementById("feedback").className = "feedback wrong";
+}
+
+function goToProblem(i) {
+  if (i < 0) i = 0;
+  if (i >= N) i = N - 1;
+  currentProblem = i;
+  saveProgress();
+  renderProblemsList();
+  renderCurrent();
+  // Scroll selected card into view
+  const sel = document.querySelector(".problem-card.selected");
+  if (sel) sel.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+function resetProgress() {
+  if (!confirm("Reset all progress? This cannot be undone.")) return;
+  userAnswers = new Array(N).fill("");
+  correctness = new Array(N).fill(null);
+  currentProblem = 0;
+  saveProgress();
+  renderProblemsList();
+  renderCurrent();
+  updateStats();
+}
+
+function populateSectionDropdown() {
+  const sel = document.getElementById("sectionSelect");
+  for (const k of Object.keys(SECTION_TITLES)) {
+    const opt = document.createElement("option");
+    opt.value = k;
+    opt.textContent = SECTION_TITLES[k];
+    sel.appendChild(opt);
   }
 }
 
-// Initialize
-loadProgress();
-renderProblemsList();
-updateStats();
-updateCurrentProblem();
-
-// Event listeners
+// Wire up events
 document.getElementById("checkButton").addEventListener("click", checkCurrent);
+document.getElementById("answerInput").addEventListener("keypress", e => {
+  if (e.key === "Enter") checkCurrent();
+});
+document.getElementById("prevButton").addEventListener("click", () => goToProblem(currentProblem - 1));
+document.getElementById("nextButton").addEventListener("click", () => goToProblem(currentProblem + 1));
 document.getElementById("resetButton").addEventListener("click", resetProgress);
-document.getElementById("answerInput").addEventListener("keypress", (e) => {
-  if(e.key === "Enter") checkCurrent();
+document.getElementById("filterSelect").addEventListener("change", e => {
+  filterMode = e.target.value;
+  renderProblemsList();
+});
+document.getElementById("sectionSelect").addEventListener("change", e => {
+  sectionFilter = e.target.value;
+  renderProblemsList();
+});
+document.getElementById("jumpInput").addEventListener("change", e => {
+  const n = parseInt(e.target.value, 10);
+  if (!isNaN(n) && n >= 1 && n <= N) {
+    goToProblem(n - 1);
+    e.target.value = "";
+  }
+});
+document.getElementById("jumpInput").addEventListener("keypress", e => {
+  if (e.key === "Enter") {
+    const n = parseInt(e.target.value, 10);
+    if (!isNaN(n) && n >= 1 && n <= N) {
+      goToProblem(n - 1);
+      e.target.value = "";
+    }
+  }
+});
+document.getElementById("hintToggle").addEventListener("click", () => {
+  showHints = !showHints;
+  document.getElementById("hintToggle").textContent = showHints ? "Hide hints" : "Show hints";
+  document.getElementById("hintLine").style.display = showHints ? "block" : "none";
+  saveProgress();
+});
+document.getElementById("showAnswerBtn").addEventListener("click", () => {
+  document.getElementById("hintRevealWrap").style.display = "none";
+  document.getElementById("hintRevealedWrap").style.display = "inline";
 });
 
-// Add initial history message
-addToHistory(0, false, "Session started");
+// Init
+populateSectionDropdown();
+loadProgress();
+document.getElementById("hintToggle").textContent = showHints ? "Hide hints" : "Show hints";
+renderProblemsList();
+renderCurrent();
+updateStats();
 </script>
 </body>
 </html>
